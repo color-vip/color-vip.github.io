@@ -437,6 +437,11 @@ a:focus-visible,summary:focus-visible{outline:3px solid #2457d6;outline-offset:3
 /* two-finger zoom over the studio */
 #sce-app,#sce-app *{touch-action:manipulation !important}
 #sce-app canvas,#sce-app svg,#sce-app svg *{touch-action:pinch-zoom !important}
+.sce-expand{display:block;margin:12px 0 8px auto;padding:10px 18px;font:800 15px Nunito,sans-serif;color:var(--ink);
+  background:#fff3c4;border:3px solid var(--ink);border-radius:14px;cursor:pointer}
+#sce-app.sce-full{position:fixed;inset:0;z-index:1000;width:100%;max-width:none;margin:0;background:#fff;overflow:auto;
+  padding:64px 8px 8px;box-sizing:border-box;border-radius:0}
+.sce-expand.is-full{position:fixed;top:10px;right:10px;z-index:1001;margin:0}
 
   </style>
 </head>
@@ -3278,6 +3283,25 @@ window.SCE = {
     if(e.touches.length>1 && app && app.contains(e.target)) e.stopImmediatePropagation();
   },{capture:true,passive:true});
 });
+</script>
+<script>
+/* full-screen button for the studio (CSS overlay: also works on iPhone and WebView) */
+(function(){
+  var app=document.getElementById('sce-app');
+  if(!app) return;
+  var btn=document.createElement('button');
+  btn.type='button'; btn.className='sce-expand'; btn.textContent='⛶ Full screen';
+  app.parentNode.insertBefore(btn,app);
+  function set(on){
+    app.classList.toggle('sce-full',on); btn.classList.toggle('is-full',on);
+    btn.textContent=on?'✕ Exit full screen':'⛶ Full screen';
+    btn.setAttribute('aria-pressed',on);
+    document.body.style.overflow=on?'hidden':'';
+    window.dispatchEvent(new Event('resize'));
+  }
+  btn.addEventListener('click',function(){ set(!app.classList.contains('sce-full')); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && app.classList.contains('sce-full')) set(false); });
+})();
 </script>
 </body>
 </html>
