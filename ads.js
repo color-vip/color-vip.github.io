@@ -128,6 +128,12 @@ window.ADS_CONFIG = {
       */
     },
 
+     'below-studio': {
+  enabled: true,
+  type: 'placeholder',
+  placeholder: { label: 'Advertisement', text: 'Below studio' }
+},
+
     /* ═══ داخل لوحة الاستوديو (صفحة الرسمة، سطح المكتب فقط) ═══ */
     'studio-panel': {
       enabled: true,
