@@ -446,6 +446,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid #2457d6;outline-offset:3
 #sce-app.sce-full .sce-top button{touch-action:pan-x !important}
 /* developer-only buttons, hidden from visitors */
 #sce-app #btnSvg,#sce-app #btnSave,#sce-app #btnTests{display:none !important}
+/* keep the ad well away from the studio controls */
+[data-ad-slot="below-studio"]{margin:150px auto 24px !important}
 
   </style>
 </head>
@@ -653,6 +655,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #2457d6;outline-offset:3
   <input type="file" id="sce-file" accept="image/*,.svg" style="display:none">
   <input type="file" id="sce-proj" accept=".json,application/json" style="display:none">
 </div></div>
+      <div data-ad-slot="below-studio"></div>
       <div class="seo-section">
         <h2>Color T-Rex Online</h2>
         <p>Color this T-Rex online for free. A friendly Tyrannosaurus with clear black outlines and large fillable regions — perfect for young children learning to color.</p><p>This T-Rex coloring page is designed for young artists. The outline is bold and clear, and each region is large enough for small hands to color without frustration. Try classic green, or get creative with rainbow patterns.</p><p>This drawing uses simple SVG paths with wide regions, so every tap with the smart fill tool works cleanly. No sign-up, no download — just open it and start coloring.</p>
